@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import dynamic from "next/dynamic";
+import SessionProvider from "../components/SessionProvider";
+
+const AuthButton = dynamic(() => import("../components/AuthButton"));
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +29,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {children}
+        <SessionProvider>
+          <header className="w-full flex justify-end p-4 border-b border-border bg-background">
+            <AuthButton />
+          </header>
+          {children}
+        </SessionProvider>
       </body>
     </html>
   );
